@@ -16,7 +16,7 @@ const fs = require("fs");
 const path = require("path");
 
 const SITE = "https://tatoviy-kazan.netlify.app";
-const AUTHOR = "Тимофій Придатко";
+const AUTHOR = "Тимофій Придатько";
 const ROOT = path.join(__dirname, "..");
 
 // Розділи сайту: звідки брати дані і куди складати згенеровані сторінки
