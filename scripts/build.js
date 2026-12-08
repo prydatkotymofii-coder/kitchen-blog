@@ -271,7 +271,7 @@ ${categoryItems}
       </div>
 ${categoriesColumn}
     </div>
-    <div class="footer-bottom">${bottom}</div>
+    <div class="footer-bottom">${bottom} · <a href="/privacy.html">Конфіденційність</a></div>
   </div>
 </footer>`;
 }
@@ -398,9 +398,7 @@ ${(item.body || []).map((p) => `            <p>${esc(p)}</p>`).join("\n")}
 <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
 <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Karla:wght@400;500;600&display=swap">
+<link rel="preload" href="/fonts/playfair-display-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">${coffeeCss}
 ${jsonLdScript(schema)}
 </head>
