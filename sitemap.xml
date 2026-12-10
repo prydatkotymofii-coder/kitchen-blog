@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tatoviy-kazan.netlify.app/</loc><priority>1.0</priority></url>
-  <url><loc>https://tatoviy-kazan.netlify.app/recipes.html</loc><priority>0.9</priority></url>
-  <url><loc>https://tatoviy-kazan.netlify.app/about.html</loc><priority>0.6</priority></url>
-  <url><loc>https://tatoviy-kazan.netlify.app/contact.html</loc><priority>0.5</priority></url>
+  <url><loc>https://tatoviy-kazan.netlify.app/recipes</loc><priority>0.9</priority></url>
+  <url><loc>https://tatoviy-kazan.netlify.app/about</loc><priority>0.6</priority></url>
+  <url><loc>https://tatoviy-kazan.netlify.app/contact</loc><priority>0.5</priority></url>
+  <url><loc>https://tatoviy-kazan.netlify.app/privacy</loc><priority>0.3</priority></url>
   <url><loc>https://tatoviy-kazan.netlify.app/recipes/hretskyi-salat.html</loc><priority>0.8</priority></url>
   <url><loc>https://tatoviy-kazan.netlify.app/recipes/tort-rulet-kazka.html</loc><priority>0.8</priority></url>
   <url><loc>https://tatoviy-kazan.netlify.app/recipes/karnitas-zi-svynyny.html</loc><priority>0.8</priority></url>

@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Татовий казан - домашні рецепти</title>
-<meta name="description" content="Особистий кулінарний блог: перевірені домашні рецепти з фото, статті про їжу та кавовий куточок.">
+<meta name="description" content="Особистий кулінарний блог: перевірені домашні рецепти з фото та покроковими поясненнями.">
 <link rel="canonical" href="https://tatoviy-kazan.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Татовий казан">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Татовий казан - домашні рецепти">
-<meta property="og:description" content="Особистий кулінарний блог: перевірені домашні рецепти, статті про їжу та кавовий куточок.">
+<meta property="og:description" content="Особистий кулінарний блог: перевірені домашні рецепти з фото та покроковими поясненнями.">
 <meta property="og:image" content="https://tatoviy-kazan.netlify.app/images/social-preview.jpg">
 <meta property="og:url" content="https://tatoviy-kazan.netlify.app/">
 <script type="application/ld+json">
@@ -18,10 +18,9 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Татовий казан",
-  "alternateName": "Кав'ярня дядка Тимофія",
   "url": "https://tatoviy-kazan.netlify.app/",
   "inLanguage": "uk-UA",
-  "description": "Особистий кулінарний блог: перевірені домашні рецепти з фото, статті про їжу та кавовий куточок.",
+  "description": "Особистий кулінарний блог: перевірені домашні рецепти з фото та покроковими поясненнями.",
   "author": {
     "@type": "Person",
     "name": "Тимофій Придатько"
@@ -117,7 +116,7 @@
   if (RECIPES.length === 0) {
     emptyState.style.display = "block";
   } else {
-    RECIPES.slice(0, 6).forEach((r) => featuredContainer.appendChild(renderRecipeCard(r)));
+    RECIPES.slice(0, 3).forEach((r) => featuredContainer.appendChild(renderRecipeCard(r)));
   }
 </script>
 

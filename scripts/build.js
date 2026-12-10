@@ -81,12 +81,13 @@ const SECTIONS = [
 // жодного запису, сторінку не додаємо в sitemap (Google не любить порожніх сторінок).
 const STATIC_PAGES = [
   ["/", "1.0"],
-  ["/recipes.html", "0.9"],
-  ["/coffee.html", "0.9", "cafe"],
-  ["/articles.html", "0.8", "articles"],
-  ["/coffee-articles.html", "0.8", "coffee-articles"],
-  ["/about.html", "0.6"],
-  ["/contact.html", "0.5"]
+  ["/recipes", "0.9"],
+  ["/coffee", "0.9", "cafe"],
+  ["/articles", "0.8", "articles"],
+  ["/coffee-articles", "0.8", "coffee-articles"],
+  ["/about", "0.6"],
+  ["/contact", "0.5"],
+  ["/privacy", "0.3"]
 ];
 
 // Які розділи поки порожні. Заповнюється на початку build().
@@ -498,6 +499,20 @@ function build() {
 
   const emptyNote = emptySections.size ? `, порожні розділи: ${[...emptySections].join(", ")}` : "";
   console.log(`[build] згенеровано сторінок: ${pagesWritten}, адрес у sitemap: ${urls.length}${emptyNote}`);
+
+  removeAdminPagesOnNetlify();
+}
+
+// Форми add-*.html (додати рецепт, напій, статтю) потрібні тільки тобі на
+// своєму комп'ютері: відкриваєш файл у браузері, копіюєш згенерований код.
+// На живий сайт вони не потрапляють: під час збірки на Netlify (там змінна
+// NETLIFY=true) ці файли видаляються з копії, яку Netlify публікує.
+// Твої файли на комп'ютері й у GitHub це не зачіпає.
+function removeAdminPagesOnNetlify() {
+  if (process.env.NETLIFY !== "true") return;
+  const adminPages = fs.readdirSync(ROOT).filter((name) => /^add-.*\.html$/.test(name));
+  adminPages.forEach((name) => fs.unlinkSync(path.join(ROOT, name)));
+  console.log(`[build] адмінські сторінки не публікуються: ${adminPages.join(", ")}`);
 }
 
 try {

@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const cats = isCoffee
       ? (typeof COFFEE_CATEGORIES !== "undefined" ? COFFEE_CATEGORIES : [])
       : (typeof CATEGORIES !== "undefined" ? CATEGORIES : []);
-    const targetPage = isCoffee ? "coffee.html" : "recipes.html";
+    const targetPage = isCoffee ? "/coffee.html" : "/recipes.html";
     const items = isCoffee
       ? (typeof COFFEE !== "undefined" ? COFFEE : null)
       : (typeof RECIPES !== "undefined" ? RECIPES : null);
