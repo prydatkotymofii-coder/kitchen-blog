@@ -36,7 +36,12 @@
   --color-surface: #ffffff;
   --color-ink: #3a2f27;
   --color-text-muted: #7a6d61;
-  --color-accent: #9c6a35;
+  /* Темніший за попередній #9c6a35: дрібні підписи мають контраст 5.4:1
+     на кремовому фоні (мінімум для дрібного тексту 4.5:1). */
+  --color-accent: #8a5c2c;
+  /* Другий акцент, "чавунний" зелений. Тільки для дрібниць: значення
+     часу/порцій/складності і активний фільтр у каталозі. */
+  --color-iron: #3f5b4a;
   --color-accent-dark: #7d5326;
   --color-accent-soft: #f1e4d2;
   --color-line: #e7ddd0;
@@ -186,8 +191,28 @@ select:focus-visible {
   background: radial-gradient(ellipse 900px 420px at 15% 0%, var(--color-accent-soft) 0%, transparent 70%);
 }
 
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
 .hero-inner {
   max-width: 620px;
+}
+
+.hero-media {
+  margin: 0;
+}
+
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
 }
 
 .hero .eyebrow {
@@ -308,8 +333,8 @@ select:focus-visible {
 }
 
 .category-chip.active {
-  color: var(--color-accent);
-  border-bottom-color: var(--color-accent);
+  color: var(--color-iron);
+  border-bottom-color: var(--color-iron);
 }
 
 /* ---------- Recipe cards ---------- */
@@ -490,7 +515,7 @@ select:focus-visible {
 
 .recipe-detail-meta strong {
   display: block;
-  color: var(--color-ink);
+  color: var(--color-iron);
   font-size: 1rem;
   font-family: var(--font-heading);
 }
@@ -901,6 +926,36 @@ select:focus-visible {
 
   .output-panel {
     position: static;
+  }
+
+  /* Головна на телефоні: фото зверху, під ним заголовок і кнопка */
+  .hero {
+    padding: 24px 0 40px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-media {
+    order: -1;
+  }
+
+  .hero-media img {
+    height: 230px;
+    aspect-ratio: auto;
+  }
+
+  /* Час / порції / складність в один ряд з трьох однакових колонок */
+  .recipe-detail-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .recipe-detail-meta strong {
+    overflow-wrap: anywhere;
   }
 }
 
