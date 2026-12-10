@@ -25,7 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const cats = isCoffee
       ? (typeof COFFEE_CATEGORIES !== "undefined" ? COFFEE_CATEGORIES : [])
       : (typeof CATEGORIES !== "undefined" ? CATEGORIES : []);
-    const targetPage = isCoffee ? "/coffee.html" : "/recipes.html";
+    // Без ".html": так само, як Netlify показує адреси в меню і в canonical
+    const targetPage = isCoffee ? "/coffee" : "/recipes";
     const items = isCoffee
       ? (typeof COFFEE !== "undefined" ? COFFEE : null)
       : (typeof RECIPES !== "undefined" ? RECIPES : null);
@@ -66,11 +67,15 @@ function recipeMediaHtml(r, eager) {
     // Якщо зменшеної копії немає - onerror підставить оригінал, нічого не зламається.
     let src = r.image;
     let fallback = "";
+    let size = "";
     if (!eager && r.image.startsWith("images/") && !r.image.startsWith("images/thumbs/")) {
       src = r.image.replace("images/", "images/thumbs/");
       fallback = ` onerror="this.onerror=null;this.src='${r.image}'"`;
+      // Усі прев'ю в images/thumbs/ - 800x600 (4:3, як картка): браузер
+      // одразу знає пропорції і не зсуває сторінку, поки фото вантажиться.
+      size = ' width="800" height="600"';
     }
-    return `<img src="${src}" alt="${r.title}" loading="${loading}"${priority}${fallback}>`;
+    return `<img src="${src}"${size} alt="${r.title}" loading="${loading}"${priority}${fallback}>`;
   }
   return `<div class="media-placeholder"><span>Фото</span></div>`;
 }
