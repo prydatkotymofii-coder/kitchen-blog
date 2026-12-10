@@ -301,6 +301,17 @@ select:focus-visible {
   margin: 0 0 32px;
 }
 
+/* Заголовок каталогу (рецепти, кава, статті) і пошук під ним - одна група:
+   між підзаголовком і полем пошуку лишається тільки його відступ 32px,
+   без верхнього відступу наступної секції. */
+.page-head {
+  padding-bottom: 0;
+}
+
+.page-head + .section {
+  padding-top: 0;
+}
+
 .divider {
   border: none;
   border-top: 1px solid var(--color-line);
